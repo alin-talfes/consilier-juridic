@@ -7,7 +7,7 @@ Platformă statică în limba română pentru pregătirea concursului de ofițer
 - **Legislație** — toate cele 12 documente Word și anexa PDF furnizate, text integral, căutare în bibliografie și selectare pe document.
 - **Teste grilă** — fragmente exacte extrase automat din articolele documentelor; feedback și progres salvat local.
 - **Sinteză** — structură detectată, număr de repere și fragmente de început, cu notițe personale salvate în browser.
-- **Interviu** — întrebări orientative și notițe personale salvate în browser.
+- **Interviu** — 30 de spețe orientative în 5 variante, cu repere de răspuns, metodă și recomandări din materialul furnizat; notițele se salvează local în browser.
 
 ## Publicare
 
