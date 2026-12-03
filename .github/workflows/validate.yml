@@ -49,6 +49,17 @@ jobs:
           exam = json.loads(gzip.decompress(base64.b64decode((root / "exam-data.json.gz.b64").read_text(encoding="utf-8").strip())))
           if not isinstance(exam.get("items"), list) or not isinstance(exam.get("sources"), list):
               raise SystemExit("Exam dataset has an invalid structure")
+          source_ids = {source.get("id") for source in exam["sources"]}
+          item_ids = [item.get("id") for item in exam["items"]]
+          if None in item_ids or len(item_ids) != len(set(item_ids)):
+              raise SystemExit("Exam items have missing or duplicate IDs")
+          for item in exam["items"]:
+              if not isinstance(item.get("prompt"), str) or item.get("source") not in source_ids:
+                  raise SystemExit(f"Invalid prompt or source reference in exam item: {item.get('id')}")
+              if item.get("kind") == "quiz" and item.get("status") != "annulled":
+                  choices, correct = item.get("choices"), item.get("correct")
+                  if not isinstance(choices, list) or len(choices) < 2 or not isinstance(correct, int) or not 0 <= correct < len(choices):
+                      raise SystemExit(f"Invalid answer key in exam item: {item.get('id')}")
           cases = (root / "interview-cases.md").read_text(encoding="utf-8")
           variants = len(re.findall(r'^# \*\*VARIANTA [IVX]+ – Spețe pentru consilier juridic\*\*$', cases, re.M))
           questions = len(re.findall(r'^## \*\*Întrebarea \d+ – ', cases, re.M))
@@ -59,7 +70,7 @@ jobs:
 
       - name: Install Playwright and Chromium
         run: |
-          npm install --no-save playwright@1.58.2
+          npm install --no-save playwright
           npx playwright install --with-deps chromium
       - name: Run browser smoke tests
         run: |
