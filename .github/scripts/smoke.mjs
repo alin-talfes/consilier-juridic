@@ -35,7 +35,7 @@ try {
 
   await page.locator('[data-view="sinteza"]').click();
   await page.locator(".synthesis-card").first().waitFor();
-  await page.locator(".synthesis-card").first().locator("summary").click();
+  await page.locator(".synthesis-card").first().locator("summary").first().click();
   const note = page.locator(".synthesis-card textarea").first();
   await note.fill("test smoke browser");
   assert.ok(await page.evaluate(() => Object.values(localStorage).some(v => v.includes("test smoke browser"))), "Notițele nu s-au salvat în localStorage");
