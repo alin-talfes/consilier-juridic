@@ -5,8 +5,8 @@ Platformă statică în limba română pentru pregătirea concursului de ofițer
 ## Module
 
 - **Legislație** — toate cele 12 documente Word și anexa PDF furnizate, text integral, căutare în bibliografie și selectare pe document.
-- **Teste grilă** — fragmente exacte extrase automat din articolele documentelor; feedback și progres salvat local.
-- **Sinteză** — structură detectată, număr de repere și fragmente de început, cu notițe personale salvate în browser.
+- **Teste grilă** — 110 grile din modele și bareme furnizate, plus 10 întrebări de verificare cu răspuns scurt; include o întrebare marcată ca anulată în barem. Progresul se salvează local.
+- **Sinteză** — 66 de subiecte cu răspuns elaborat din modelele de concurs furnizate, cu bareme unde transcrierea le include și notițe salvate local.
 - **Interviu** — 30 de spețe orientative în 5 variante, cu repere de răspuns, metodă și recomandări din materialul furnizat; notițele se salvează local în browser.
 
 ## Publicare
