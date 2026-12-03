@@ -7,7 +7,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto("http://127.0.0.1:4173/", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
 
   await page.locator("#password").fill("1594309813");
   await page.locator('#loginForm button[type="submit"]').click();
@@ -24,7 +24,7 @@ try {
   await page.locator('[data-case-variant="III"]').click();
   assert.equal(await page.locator(".case-card").count(), 6, "Filtrul de variantă nu funcționează");
 
-  await page.goto("http://127.0.0.1:4173/#teste", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:4173/#teste", { waitUntil: "domcontentloaded" });
   await page.locator(".exam-card").first().waitFor();
   assert.ok(await page.locator(".exam-card").count() > 0, "Testele grilă nu au fost randate");
   const answerCard = page.locator(".exam-card").filter({ has: page.locator('input[type="radio"]') }).first();
@@ -35,12 +35,13 @@ try {
 
   await page.locator('[data-view="sinteza"]').click();
   await page.locator(".synthesis-card").first().waitFor();
+  await page.locator(".synthesis-card").first().locator("summary").click();
   const note = page.locator(".synthesis-card textarea").first();
   await note.fill("test smoke browser");
   assert.ok(await page.evaluate(() => Object.values(localStorage).some(v => v.includes("test smoke browser"))), "Notițele nu s-au salvat în localStorage");
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("http://127.0.0.1:4173/#interviu", { waitUntil: "networkidle" });
+  await page.goto("http://127.0.0.1:4173/#interviu", { waitUntil: "domcontentloaded" });
   await page.locator(".case-card").first().waitFor();
   const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
   assert.ok(dimensions.scrollWidth <= dimensions.width + 1, `Overflow orizontal pe mobil: ${JSON.stringify(dimensions)}`);
