@@ -56,3 +56,12 @@ jobs:
               raise SystemExit(f"Interview content integrity check failed: {variants} variants, {questions} questions")
           print(f"OK: {len(library)} bibliography sources, {len(exam['items'])} exam items, {variants} interview variants and {questions} cases.")
           PY
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Run browser smoke tests
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/consilier-juridic-http.log 2>&1 &
+          node .github/scripts/smoke.mjs
