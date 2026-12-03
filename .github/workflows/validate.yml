@@ -1,0 +1,58 @@
+name: Validate static application
+
+on:
+  push:
+    branches: ["main", "debugging/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check JavaScript syntax
+        run: |
+          node --check app.js
+          node --check interview.js
+          node --check exam.js
+      - name: Validate static references and compressed datasets
+        run: |
+          python - <<'PY'
+          import base64, gzip, json, pathlib, re
+          root = pathlib.Path(".")
+          html = (root / "index.html").read_text(encoding="utf-8")
+          for path in re.findall(r'(?:src|href)="([^"]+)"', html):
+              if path.startswith(("http://", "https://", "#")):
+                  continue
+              local = path.split("?", 1)[0]
+              if not (root / local).is_file():
+                  raise SystemExit(f"Missing local asset: {local}")
+          manifest = json.loads((root / "library-manifest.json").read_text(encoding="utf-8"))
+          parts = []
+          for i in range(manifest["parts"]):
+              path = root / f"library-data-{i:02d}.txt"
+              if not path.is_file():
+                  raise SystemExit(f"Missing bibliography chunk: {path.name}")
+              parts.append(path.read_text(encoding="utf-8").strip())
+          library = json.loads(gzip.decompress(base64.b64decode("".join(parts))))
+          if not isinstance(library, list) or len(library) != manifest["sourceCount"]:
+              raise SystemExit("Bibliography source count does not match manifest")
+          exam = json.loads(gzip.decompress(base64.b64decode((root / "exam-data.json.gz.b64").read_text(encoding="utf-8").strip())))
+          if not isinstance(exam.get("items"), list) or not isinstance(exam.get("sources"), list):
+              raise SystemExit("Exam dataset has an invalid structure")
+          cases = (root / "interview-cases.md").read_text(encoding="utf-8")
+          variants = len(re.findall(r'^# \*\*VARIANTA [IVX]+ – Spețe pentru consilier juridic\*\*$', cases, re.M))
+          questions = len(re.findall(r'^## \*\*Întrebarea \d+ – ', cases, re.M))
+          if variants != 5 or questions != 30:
+              raise SystemExit(f"Interview content integrity check failed: {variants} variants, {questions} questions")
+          print(f"OK: {len(library)} bibliography sources, {len(exam['items'])} exam items, {variants} interview variants and {questions} cases.")
+          PY
