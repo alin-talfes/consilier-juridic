@@ -1,6 +1,7 @@
 const STORAGE='cj_access_v1', PROGRESS='cj_progress_v1', NOTES='cj_notes_v1';
 let sources=[],sourcePromise=null,activeDoc=0,currentView='home',currentQuestion=null,searchTimer=null,articleCache=null;
-function normalizeOCR(value){return String(value??'').replace(/ã/g,'ă').replace(/ş/g,'ș').replace(/ţ/g,'ț').replace(/Ş/g,'Ș').replace(/Ţ/g,'Ț')}\nfunction storageGet(key,fallback=null){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch{return fallback}}
+function normalizeOCR(value){return String(value??'').replace(/ã/g,'ă').replace(/ş/g,'ș').replace(/ţ/g,'ț').replace(/Ş/g,'Ș').replace(/Ţ/g,'Ț')}
+function storageGet(key,fallback=null){try{const v=localStorage.getItem(key);return v===null?fallback:v}catch{return fallback}}
 function storageSet(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
 function storageRemove(key){try{localStorage.removeItem(key)}catch{}}
 const content=document.getElementById('content');
