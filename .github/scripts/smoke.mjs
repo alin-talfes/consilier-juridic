@@ -27,6 +27,8 @@ try {
   await page.goto("http://127.0.0.1:4173/#teste", { waitUntil: "domcontentloaded" });
   await page.locator(".exam-card").first().waitFor();
   assert.ok(await page.locator(".exam-card").count() > 0, "Testele grilă nu au fost randate");
+  await page.locator("#exam-search").fill("procedură");
+  await page.locator("#exam-search").fill("");
   const answerCard = page.locator(".exam-card").filter({ has: page.locator('input[type="radio"]') }).first();
   await answerCard.locator("summary").click();
   await answerCard.locator('input[type="radio"]').first().check();
@@ -35,6 +37,8 @@ try {
 
   await page.locator('[data-view="sinteza"]').click();
   await page.locator(".synthesis-card").first().waitFor();
+  await page.locator("#exam-search").fill("drept");
+  await page.locator("#exam-search").fill("");
   await page.locator(".synthesis-card").first().locator("summary").first().click();
   const note = page.locator(".synthesis-card textarea").first();
   await note.fill("test smoke browser");
