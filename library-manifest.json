@@ -1,1 +1,19 @@
-{"format":"base64+gzip","parts":11,"sourceCount":13}
+{
+  "format": "base64+gzip",
+  "parts": 11,
+  "sourceCount": 13,
+  "requiredDocuments": [
+    "1. Legea 254.docx",
+    "2. HG 1518 org. fun. ANP integral.docx",
+    "3. Codul civil.docx",
+    "4. Cod procedură civilă.docx",
+    "5. OUG 57 Codul administrativ Partea V Titlul I.docx",
+    "6. Lege 554 contencios administrativ integral.docx",
+    "7. Lege 98 achiziții Cap. III, V - S2.docx",
+    "8. Lege 101 remedii și căi de atac atribuire contracte achiziție Cap. III, IV, VI.docx",
+    "9. Lege 85 prevenire insolvență Titlul II Cap. I Sec 3, 4.docx",
+    "10. Lege 514 consilier juridic integral.docx",
+    "11. Legea 24 elaborare acte Cap. I, II, III, IV.docx",
+    "12. Legea 145 integral.docx"
+  ]
+}
