@@ -1,5 +1,5 @@
 (()=>{
-const DATA_URL='exam-data.json.gz.b64?v=2';const NOTE_KEY='cj_written_synthesis_notes_v1';let bank=null;
+const DATA_URL='exam-data.json.gz.b64?v=3';const NOTE_KEY='cj_written_synthesis_notes_v1';let bank=null;
 function readStore(key,fallback){try{const value=localStorage.getItem(key);return value===null?fallback:value}catch{return fallback}}
 function writeStore(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
 function readObject(key){try{return JSON.parse(readStore(key,'{}'))||{}}catch{return {}}}
